@@ -31,6 +31,7 @@ services:
       DATABASE_URL: postgresql+psycopg://visionqc:visionqc_password@postgres:5432/visionqc_app
       APP_ENV: production
       ACTIVE_MODEL_PATH: ml/models/saved/efficientnet_b0.pth
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000","http://localhost:8000"]}
     ports:
       - "8000:8000"
     volumes:
@@ -41,12 +42,14 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     container_name: visionqc-frontend
     restart: always
     depends_on:
       - backend
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     ports:
       - "3000:3000"
 

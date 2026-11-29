@@ -4,7 +4,7 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { UploadCloud, CheckCircle2, XCircle, AlertCircle, Eye } from "lucide-react";
 import { Card, Button, StatusBadge } from "@/components/ui";
-import { predictImpeller, InspectionPrediction } from "@/lib/api";
+import { predictImpeller, API_BASE, InspectionPrediction } from "@/lib/api";
 
 type ViewMode = "original" | "heatmap" | "overlay";
 
@@ -44,7 +44,7 @@ export default function InspectionPage() {
 
   const getActiveImageUrl = () => {
     if (!prediction?.gradcam_urls) return previewUrl;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+    const apiBase = API_BASE;
 
     if (viewMode === "heatmap" && prediction.gradcam_urls.heatmap) {
       return `${apiBase}${prediction.gradcam_urls.heatmap}`;
